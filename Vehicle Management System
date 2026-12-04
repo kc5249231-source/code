@@ -1,0 +1,66 @@
+package vehicles;
+public abstract class Vehicle{
+		String brand;
+		int price;
+		Vehicle(String brand,int price){
+			this.brand=brand;
+			this.price=price;
+		}
+		public abstract void displayDetails();
+	}
+
+package vehicles;
+public class Car extends Vehicle{
+		public Car(String brand,int price){
+			super(brand,price);
+		}
+		public
+		void displayDetails() {
+			System.out.println("Vehicle type: Car");
+			System.out.println(""+ brand);
+			System.out.println(""+ price);
+		}
+}
+
+package vehicles;
+public class Bike extends Vehicle {
+	public Bike(String brand,int price){
+		super(brand,price);
+	}
+	public
+	void displayDetails() {
+		System.out.println("Vehicle type: Bike");
+		System.out.println(""+ brand);
+		System.out.println(""+ price);
+	}
+}
+
+package vehicles;
+public class Truck extends Vehicle {
+	public Truck(String brand,int price){
+		super(brand,price);
+	}
+	
+	public
+	void displayDetails() {
+		System.out.println("Vehicle type: Truck");
+		System.out.println(""+ brand);
+		System.out.println(""+ price);
+	}
+}
+
+package mains;
+import vehicles.*;
+public class Main1 {
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Vehicle V1=new Car("Tata",200000);
+		Vehicle V2=new Bike("BMW",3200000);
+		Vehicle V3=new Truck("Tata",10000);
+		System.out.println("Details");
+		V1.displayDetails();
+		V2.displayDetails();
+		V3.displayDetails();
+	}
+
+}

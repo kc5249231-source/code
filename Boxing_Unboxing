@@ -1,0 +1,39 @@
+package program;
+import java.util.Scanner;
+public class String_operation {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Enter a First String:");
+		String str1=sc.next();
+		System.out.println("Enter a Second String:");
+		String str2=sc.next();
+		String result=str1+" "+str2;
+		System.out.println("Concatenation"+":" +result);
+		System.out.println(result);
+		System.out.println(result.length());
+		System.out.println(result.toUpperCase());
+		System.out.println(result.toLowerCase());
+		System.out.println(result.charAt(6));
+
+		System.out.println("Primitive-->Wrapper class(Boxing):");
+		int num=100;
+		Integer num1=num;
+		System.out.println("Integer:"+num1);
+		char first='A';
+		Character first1=first;
+		System.out.println("Character:"+first1);
+		
+		System.out.println("Wrapper class-->Primitive(UnBoxing):");
+		Integer num2=200;
+		int num3=num2;
+		System.out.println("Integer:"+num3);
+		Character second1='K';
+		char second=second1;
+		System.out.println("Character1:"+second);
+	}
+}
+
+
+

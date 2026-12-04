@@ -1,0 +1,85 @@
+package Kusum;
+import java.util.Scanner;
+
+interface ElectricityBills{
+	double CalculateBill(int units);
+}
+
+class InvaliduUnitException extends Exception{
+	public InvaliduUnitException(String message) {
+		super(message);
+	}
+}
+
+class Domestic implements ElectricityBills{
+	public double CalculateBill(int units) {
+		double bill=0;
+		if(units<=100) {
+			bill=units*2;
+		}
+		else if(units<=200) {
+			bill=(100*2)+(units-100)*3;
+		}
+		else {
+			bill=(100*2)+(100*3)+(units-200)*5;
+		}
+		return bill;
+	}
+}
+
+class Commercial implements ElectricityBills{
+	public double CalculateBill(int units) {
+		double bill=0;
+		if(units<=100) {
+			bill=units*5;
+		}
+		else if(units<=200) {
+			bill=(100*5)+(units-100)*7;
+		}
+		else {
+			bill=(100*5)+(100*7)+(units-200)*10;
+		}
+		return bill;
+	}
+}
+
+public class Bill {
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		try {
+			System.out.println("Enter Customer name=");
+			String name=sc.nextLine();
+			System.out.println("1.Domestic");
+			System.out.println("2.Commercial");
+			System.out.println("Enter Customer type=");
+			int type=sc.nextInt();
+			System.out.println("Enter Electricity Bill:");
+			int units=sc.nextInt();
+			if(units<0) {
+				throw new InvaliduUnitException("Invalid unitss! units cannot be negative");
+			}
+			ElectricityBills customer;
+			if(type==1) {
+				customer=new Domestic();
+			}
+			else if(type==2) {
+				customer=new Commercial();
+			}
+			else {
+				throw new IllegalArgumentException("Invalid Customer type");
+			}
+			double bill=customer.CalculateBill(units);
+			System.out.println("\n-------Elecyricity Bill!-------");
+			System.out.println("Customer name="+name);
+			System.out.println("Unit consumed="+units);
+			System.out.println("Bill account=Rs"+bill);
+		}
+			catch(InvaliduUnitException e) {      
+				System.out.println("Error:"+e.getMessage());
+			}
+			catch(IllegalArgumentException e) {
+				System.out.println("Error:"+e.getMessage());
+			}
+			sc.close();
+	}
+}

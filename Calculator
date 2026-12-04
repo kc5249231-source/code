@@ -1,0 +1,30 @@
+package program;
+import java.util.Scanner;
+public class Operation {
+ public static void main(String[] args) {
+ // TODO Auto-generated method stub
+ int num1,num2,choice;
+ do {
+  Scanner sc=new Scanner(System.in);
+  System.out.println("Enter First no. :");
+  num1=sc.nextInt();
+  System.out.println("Enter Second no. :");
+  num2=sc.nextInt();
+  System.out.println("1. Addition: \n 2. Subtraction: \n 3. Multiply: \n 4. Division:");
+  choice=sc.nextInt();
+  switch(choice)
+  {
+	case 1 :System.out.println("Additin of two no. :" + (num1+num2));
+	break;
+	case 2 :System.out.println("Subtraction of two no. :" + (num1-num2));
+	break;
+	case 3 :System.out.println("Multiply of two no. :" + (num1*num2));
+	break;
+	case 4 :System.out.println("Division of two no. :" + (num1/num2));
+	break;
+	default : System.out.println("Case is not found");
+   }	
+ }while(choice>0&&choice<5);
+ System.out.println("Choice is not found");
+}
+}
